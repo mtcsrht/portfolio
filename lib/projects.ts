@@ -123,6 +123,45 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "go-api-gateway",
+    title: "Go API Gateway",
+    summary:
+      "A reverse proxy in Go that discovers its backends from Docker container labels and reroutes as containers come and go.",
+    description:
+      "A small HTTP reverse proxy and API gateway written in Go. Containers opt in with three Docker labels naming a path prefix and port, and the gateway routes that prefix to the container's IP with no config file to edit and no restart. It watches Docker start and die events and swaps in a fresh route table atomically, so routes follow containers as they appear and disappear. Optional TLS termination keeps certificates in one place while backends keep speaking plain HTTP, and liveness and readiness endpoints make it fit for orchestration.",
+    stack: ["Go", "Docker Engine API", "net/http", "TLS"],
+    links: [
+      {
+        label: "repository",
+        href: "https://github.com/mtcsrht/go-api-gateway",
+      },
+    ],
+    sections: [
+      {
+        heading: "Routing",
+        pre: "client  --HTTPS-->  gateway  --/whoami/*-->  whoami container\n                             --/api/*---->  api container",
+      },
+      {
+        heading: "Service discovery",
+        items: [
+          "Containers opt in with reverse-proxy=true plus route and port labels",
+          "Docker start and die events trigger a route rebuild, swapped in atomically",
+          "Invalid labels, missing IPs and duplicate routes are skipped with a warning",
+        ],
+      },
+      {
+        heading: "Proxying",
+        items: [
+          "Route prefix is stripped before forwarding",
+          "X-Forwarded-For, -Host and -Proto are set; hop-by-hop headers dropped",
+          "Optional TLS termination with HTTP/2, configured by two environment variables",
+          "/healthz and /readyz endpoints, the latter pinging the Docker daemon",
+          "Graceful shutdown and tuned server timeouts, all configurable via env",
+        ],
+      },
+    ],
+  },
+  {
     slug: "go-docker",
     title: "Go Docker",
     summary:
